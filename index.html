@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tulip Bloom</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom, #bfe9ff, #e0f7ff);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    svg {
+      width: 180px;
+      height: auto;
+    }
+
+    .stem {
+      fill: #2ecc71;
+      transform-origin: bottom;
+      animation: growStem 2s ease-out forwards;
+    }
+
+    .leaf {
+      fill: #2ecc71;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 1.5s;
+    }
+
+    .petal {
+      fill: #ff6b81;
+      transform-origin: center;
+      transform: scale(0);
+      animation: bloom 2s ease-out forwards;
+      animation-delay: 2s;
+    }
+
+    .center {
+      fill: #e84393;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 3s;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #2c3e50;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 3.2s;
+    }
+
+    @keyframes growStem {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    @keyframes bloom {
+      0% { transform: scale(0); }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <svg viewBox="0 0 200 300">
+      <!-- Stem -->
+      <rect x="95" y="120" width="10" height="150" class="stem" />
+
+      <!-- Leaves -->
+      <ellipse cx="70" cy="200" rx="40" ry="20" class="leaf" transform="rotate(-30 70 200)" />
+      <ellipse cx="130" cy="230" rx="40" ry="20" class="leaf" transform="rotate(30 130 230)" />
+
+      <!-- Flower petals -->
+      <path class="petal" d="M100 40 C70 20, 50 60, 100 90 C150 60, 130 20, 100 40" />
+
+      <!-- Center -->
+      <circle cx="100" cy="70" r="15" class="center" />
+    </svg>
+
+    <div class="message">🌷 A tulip blooming for Chai</div>
+  </div>
+</body>
+</html>
+
+
+
+
+
